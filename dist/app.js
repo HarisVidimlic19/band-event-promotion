@@ -1,9 +1,15 @@
+import { initPage } from './lib/page.js';
 import { SITE_CONFIG } from './data.js';
 import { validateSiteConfig } from './lib/events.js';
 
 const translations = {
   en: {
-    findTickets:'Find my tickets',eventMonth:'DEC',featuredLabel:'CELEBRATE WITH STO POSTO',featuredTitle:'New Year’s Eve 2027',featuredLocation:'Live music. A new year. Together in Oakville.',planVisit:'Plan your visit',boxOfficeEyebrow:'STO POSTO LIVE BAND',boxOfficeHeading:'Find your tickets',boxOfficeFallback:'Prefer to book in a separate tab?',venueEyebrow:'YOUR NEW YEAR’S EVE DESTINATION',venueDate:'Thursday, 31 December 2026',getDirections:'Get directions',mapTitle:'Google Maps: Oakville Legacy Banquet & Convention Centre',venueNote:'See the event listing for the schedule and admission details.',bookingStepsLabel:'How ticket booking works',stepOneTitle:'Choose your tickets',stepOneText:'Select the right ticket for each guest. Review booking fees and your total before paying.',stepTwoTitle:'Check your email',stepTwoText:'Your confirmation and tickets arrive at the email address you enter at checkout.',stepThreeTitle:'Have your QR code ready',stepThreeText:'Save your tickets before arriving. Show the QR code on your phone or bring a printed copy.',faqQ5:'What if my plans change?',faqA5:'Read the event’s refund and transfer policy before booking. For help with an existing order, contact the organiser using the details in your confirmation email.',
+    nyeDate:'New Year’s Eve · Dec 31 · Oakville',
+    nyeIntro:'Your ticket includes <strong>buffet dinner, desserts and unlimited soft drinks</strong>, plus coffee, tea and live music by Sto Posto.',
+    nyeTickets:'Get tickets', viewMenu:'View buffet menu',
+    nyeIncluded:'INCLUDED WITH EVERY NEW YEAR’S EVE TICKET',
+    dinnerTitle:'Buffet dinner & desserts', dinnerDrinks:'Includes unlimited soft drinks, plus coffee and tea.',
+    findTickets:'Find my tickets',eventMonth:'DEC',featuredLabel:'CELEBRATE WITH STO POSTO',featuredTitle:'New Year’s Eve 2027',featuredLocation:'Oakville Legacy · 7 PM – 2 AM',planVisit:'Plan your visit',boxOfficeEyebrow:'STO POSTO LIVE BAND',boxOfficeHeading:'Find your tickets',boxOfficeFallback:'Prefer to book in a separate tab?',venueEyebrow:'YOUR NEW YEAR’S EVE DESTINATION',venueDate:'Thursday, 31 December 2026',getDirections:'Get directions',mapTitle:'Google Maps: Oakville Legacy Banquet & Convention Centre',venueNote:'See the event listing for the schedule and admission details.',bookingStepsLabel:'How ticket booking works',stepOneTitle:'Choose your tickets',stepOneText:'Select the right ticket for each guest. Review booking fees and your total before paying.',stepTwoTitle:'Check your email',stepTwoText:'Your confirmation and tickets arrive at the email address you enter at checkout.',stepThreeTitle:'Have your QR code ready',stepThreeText:'Save your tickets before arriving. Show the QR code on your phone or bring a printed copy.',faqQ5:'What if my plans change?',faqA5:'Read the event’s refund and transfer policy before booking. For help with an existing order, contact the organiser using the details in your confirmation email.',
     boxOfficeIntro:'Your next night out starts here. Choose a show, find your tickets and make a night of it.',openBoxOffice:'Open ticket shop',openBoxOfficeLabel:'Open ticket shop in a new tab',boxOfficeTitle:'Sto Posto Live Band ticket shop',
     skip:'Skip to content',homeLabel:'Sto Posto Live Band, home',navLabel:'Main navigation',mobileNavLabel:'Mobile navigation',menuLabel:'Open menu',closeLabel:'Close',photosLabel:'The band',bandLogoAlt:'Sto Posto Live Band, Toronto — cream musician and lettering on red',groupAlt:'Promotional group portrait of the three Sto Posto Live Band musicians',photoDialogLabel:'Band photo',
     navEvents:'Shows & tickets',navBand:'The band',navContact:'Contact',tickets:'Tickets',heroEyebrow:'BOSNIAN ROOTS. LIVE IN CANADA.',heroTagline:'One hundred percent live.',heroDescription:'The songs you know. The people you love.<br>A little closer to home, wherever we play.',seeEvents:'Shows & tickets',meetBand:'Meet the band',heroCaption:'THREE MUSICIANS. ONE SHARED ENERGY.',introLine:'For the music. For the memories. For our people.',introLink:'See what’s next ↓',
@@ -15,7 +21,12 @@ const translations = {
     footerLine:'Bosnian roots. One hundred percent live.',privacy:'Privacy',privacyText:'Your chosen language is stored in your browser. The embedded ticket shop loads content from Ticket Tailor, which may use cookies and process booking information under its own privacy policy. Ticket Tailor and Stripe handle checkout and payments; this website does not store card details. The venue map loads Google Maps, which may receive technical information such as your IP address under Google’s privacy policy. Our hosting provider may process technical information needed to deliver and secure this site.'
   },
   bs: {
-    findTickets:'Pronađi moje ulaznice',eventMonth:'DEC',featuredLabel:'PROSLAVITE UZ STO POSTO',featuredTitle:'Doček Nove 2027. godine',featuredLocation:'Muzika uživo. Nova godina. Zajedno u Oakvilleu.',planVisit:'Planirajte dolazak',boxOfficeEyebrow:'STO POSTO LIVE BAND',boxOfficeHeading:'Pronađite ulaznice',boxOfficeFallback:'Želite kupiti ulaznice u novoj kartici?',venueEyebrow:'MJESTO VAŠEG NOVOGODIŠNJEG SLAVLJA',venueDate:'Četvrtak, 31. decembar 2026.',getDirections:'Upute za dolazak',mapTitle:'Google Maps: Oakville Legacy Banquet & Convention Centre',venueNote:'Raspored i detalje o ulasku pogledajte u opisu događaja.',bookingStepsLabel:'Kako kupiti ulaznice',stepOneTitle:'Odaberite ulaznice',stepOneText:'Odaberite odgovarajuću ulaznicu za svakog gosta. Prije plaćanja provjerite naknade i ukupan iznos.',stepTwoTitle:'Provjerite email',stepTwoText:'Potvrda i ulaznice stižu na email adresu koju unesete prilikom kupovine.',stepThreeTitle:'Pripremite QR kod',stepThreeText:'Sačuvajte ulaznice prije dolaska. Pokažite QR kod na telefonu ili ponesite odštampanu ulaznicu.',faqQ5:'Šta ako se moji planovi promijene?',faqA5:'Prije kupovine pročitajte pravila povrata novca i prijenosa ulaznica za događaj. Za pomoć s narudžbom obratite se organizatoru putem kontakta u potvrdi koju ste dobili emailom.',
+    nyeDate:'Doček Nove godine · 31. decembra · Oakville',
+    nyeIntro:'U cijenu ulaznice uključeni su <strong>večera na bazi švedskog stola, deserti i neograničena bezalkoholna pića</strong>, kao i kafa, čaj i muzika uživo uz Sto Posto.',
+    nyeTickets:'Kupi ulaznice', viewMenu:'Pogledaj jelovnik',
+    nyeIncluded:'U CIJENI SVAKE ULAZNICE ZA DOČEK',
+    dinnerTitle:'Švedski sto i deserti', dinnerDrinks:'U cijenu su uključeni i kafa, čaj te neograničena bezalkoholna pića.',
+    findTickets:'Pronađi moje ulaznice',eventMonth:'DEC',featuredLabel:'PROSLAVITE UZ STO POSTO',featuredTitle:'Doček Nove 2027. godine',featuredLocation:'Oakville Legacy · 19:00 – 02:00',planVisit:'Planirajte dolazak',boxOfficeEyebrow:'STO POSTO LIVE BAND',boxOfficeHeading:'Pronađite ulaznice',boxOfficeFallback:'Želite kupiti ulaznice u novoj kartici?',venueEyebrow:'MJESTO VAŠEG NOVOGODIŠNJEG SLAVLJA',venueDate:'Četvrtak, 31. decembar 2026.',getDirections:'Upute za dolazak',mapTitle:'Google Maps: Oakville Legacy Banquet & Convention Centre',venueNote:'Raspored i detalje o ulasku pogledajte u opisu događaja.',bookingStepsLabel:'Kako kupiti ulaznice',stepOneTitle:'Odaberite ulaznice',stepOneText:'Odaberite odgovarajuću ulaznicu za svakog gosta. Prije plaćanja provjerite naknade i ukupan iznos.',stepTwoTitle:'Provjerite email',stepTwoText:'Potvrda i ulaznice stižu na email adresu koju unesete prilikom kupovine.',stepThreeTitle:'Pripremite QR kod',stepThreeText:'Sačuvajte ulaznice prije dolaska. Pokažite QR kod na telefonu ili ponesite odštampanu ulaznicu.',faqQ5:'Šta ako se moji planovi promijene?',faqA5:'Prije kupovine pročitajte pravila povrata novca i prijenosa ulaznica za događaj. Za pomoć s narudžbom obratite se organizatoru putem kontakta u potvrdi koju ste dobili emailom.',
     boxOfficeIntro:'Vaš naredni izlazak počinje ovdje. Odaberite nastup, pronađite ulaznice i uživajte u večeri.',openBoxOffice:'Otvori prodavnicu ulaznica',openBoxOfficeLabel:'Otvori prodavnicu ulaznica u novoj kartici',boxOfficeTitle:'Sto Posto Live Band prodavnica ulaznica',
     skip:'Preskoči na sadržaj',homeLabel:'Sto Posto Live Band, početna',navLabel:'Glavna navigacija',mobileNavLabel:'Mobilna navigacija',menuLabel:'Otvori meni',closeLabel:'Zatvori',photosLabel:'Članovi benda',bandLogoAlt:'Logo benda Sto Posto Live Band, Toronto — muzičar i natpis u krem boji na crvenoj podlozi',groupAlt:'Promotivni grupni portret trojice muzičara benda Sto Posto Live Band',photoDialogLabel:'Fotografija benda',
     navEvents:'Nastupi i ulaznice',navBand:'O bendu',navContact:'Kontakt',tickets:'Ulaznice',heroEyebrow:'BOSANSKI KORIJENI. UŽIVO U KANADI.',heroTagline:'Sto posto uživo.',heroDescription:'Pjesme koje znate. Ljudi koje volite.<br>Bliže kući, gdje god sviramo.',seeEvents:'Nastupi i ulaznice',meetBand:'Upoznajte bend',heroCaption:'TRI MUZIČARA. JEDNA ZAJEDNIČKA ENERGIJA.',introLine:'Za muziku. Za uspomene. Za našu raju.',introLink:'Pogledajte šta slijedi ↓',
@@ -29,9 +40,7 @@ const translations = {
 };
 const $ = selector => document.querySelector(selector);
 const textElement = (tag, text, className) => {const element=document.createElement(tag);element.textContent=text;if(className)element.className=className;return element;};
-const preferenceKey = 'sto-posto-language-v2';
-let locale = SITE_CONFIG.defaultLocale === 'bs' ? 'bs' : 'en';
-try {const saved=localStorage.getItem(preferenceKey);if(['en','bs'].includes(saved))locale=saved;} catch { /* Optional preference. */ }
+let locale;
 let currentPhoto=null;
 const configCheck=validateSiteConfig(SITE_CONFIG);
 if(!configCheck.valid)console.error('Invalid site configuration:',configCheck.errors);
@@ -41,18 +50,15 @@ function renderContacts(){
   if(configCheck.valid){if(SITE_CONFIG.email)items.push([SITE_CONFIG.email,'mailto:'+SITE_CONFIG.email]);if(SITE_CONFIG.phone)items.push([SITE_CONFIG.phone,'tel:'+SITE_CONFIG.phone.replace(/[^+\d]/g,'')]);if(SITE_CONFIG.facebookUrl)items.push(['Facebook ↗',SITE_CONFIG.facebookUrl]);if(SITE_CONFIG.instagramUrl)items.push(['Instagram ↗',SITE_CONFIG.instagramUrl]);}
   for(const [label,href] of items){const link=textElement('a',label,'contact-channel');link.href=href;link.rel='noopener noreferrer';channels.append(link);}$('#contact-availability').hidden=items.length>0;
 }
-function applyLanguage(next,save=false){
-  locale=next;document.documentElement.lang=locale;
+function applyLanguage(next){
+  locale=next;
   document.querySelectorAll('[data-i18n]').forEach(element=>element.innerHTML=t(element.dataset.i18n));
   document.querySelectorAll('[data-label]').forEach(element=>element.setAttribute('aria-label',t(element.dataset.label)));
   document.querySelectorAll('[data-title]').forEach(element=>element.title=t(element.dataset.title));
   document.querySelectorAll('[data-alt]').forEach(element=>element.alt=t(element.dataset.alt));
-  document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===locale)));
   document.title=SITE_CONFIG.bandName+' — '+t('heroTagline');$('meta[name="description"]').content=SITE_CONFIG.bandName+'. '+t('heroTagline');
   renderContacts();if(currentPhoto)$('#full-photo').alt=t(currentPhoto+'Alt');$('#share-status').textContent='';
-  if(save)try{localStorage.setItem(preferenceKey,locale);}catch{/* Browsing without storage is supported. */}
 }
-document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>applyLanguage(button.dataset.lang,true)));
 function closeMenu(){$('.menu-toggle').setAttribute('aria-expanded','false');$('#mobile-nav').hidden=true;}
 $('.menu-toggle').addEventListener('click',()=>{const open=$('.menu-toggle').getAttribute('aria-expanded')!=='true';$('.menu-toggle').setAttribute('aria-expanded',String(open));$('#mobile-nav').hidden=!open;});
 $('#mobile-nav').querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
@@ -64,7 +70,5 @@ const photos={accordion:'./assets/band/accordion-portrait.webp',vocals:'./assets
 document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{currentPhoto=button.dataset.photo;$('#full-photo').src=photos[currentPhoto];$('#full-photo').alt=t(currentPhoto+'Alt');$('#photo-dialog').showModal();}));
 $('#privacy-button').addEventListener('click',()=>$('#privacy-dialog').showModal());
 $('#share-button').addEventListener('click',async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:SITE_CONFIG.bandName,text:t('shareText'),url});return;}await navigator.clipboard.writeText(url);$('#share-status').textContent=t('linkCopied');}catch(error){if(error.name!=='AbortError')$('#share-status').textContent=t('shareFallback');}});
-// Retire the New Year's Eve-specific venue feature after the event; the live box office remains.
-document.querySelectorAll('[data-event-end]').forEach(element=>{if(Date.now()>=Date.parse(element.dataset.eventEnd))element.hidden=true;});
-$('#year').textContent=new Date().getFullYear();applyLanguage(locale);
-
+$('#year').textContent=new Date().getFullYear();
+initPage(applyLanguage);

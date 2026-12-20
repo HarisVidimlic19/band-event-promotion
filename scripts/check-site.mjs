@@ -42,7 +42,16 @@ const widgetUrl = new URL(widgetDataUrl.replaceAll('&amp;', '&'));
 if (widgetUrl.origin !== 'https://www.tickettailor.com' || widgetUrl.pathname !== '/all-tickets/stopostoliveband/') {
   throw new Error('Widget must point to the approved Sto Posto box office.');
 }
-const links = [...html.matchAll(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)]
+const menu = await readFile(new URL('../dist/menu/index.html', import.meta.url), 'utf8');
+const menuScript = await readFile(new URL('../dist/menu/menu.js', import.meta.url), 'utf8');
+for (const [,path] of menu.matchAll(/(?:href|src)="(\.{1,2}\/[^"#]*)/g)) {
+  await access(new URL(path, new URL('../dist/menu/', import.meta.url)));
+}
+for (const [,key] of menu.matchAll(/data-i18n="(\w+)"/g)) {
+  if (!new RegExp(`\\b${key}:`).test(menuScript)) throw new Error(`Missing Bosnian menu translation: ${key}`);
+}
+
+const links = [...(html + menu).matchAll(/<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)]
   .map(([tag]) => readAttributes(tag));
 const fallback = links.find(link => link.get('class')?.split(/\s+/).includes('box-office-link'));
 if (fallback?.get('href')?.replaceAll('&amp;', '&') !== widgetUrl.href) {

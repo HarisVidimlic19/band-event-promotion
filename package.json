@@ -5,6 +5,6 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check dist/app.js && node --check dist/data.js && node --check dist/lib/events.js && node scripts/check-site.mjs"
+    "check": "node --check dist/app.js && node --check dist/menu/menu.js && node --check dist/lib/page.js && node --check dist/data.js && node --check dist/lib/events.js && node scripts/check-site.mjs"
   }
 }
