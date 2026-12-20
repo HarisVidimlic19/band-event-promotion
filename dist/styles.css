@@ -148,8 +148,11 @@
 }
 
 /* New Year's Eve — venue menu photos, shown without shrinking the printed text. */
-.nye-promo .hero-description { max-width: 45ch; }
+.nye-promo .hero-description { max-width: 45ch; margin-bottom: 8px; }
 .nye-promo strong { color: var(--paper); }
+.bar-note { color: var(--gold); font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+.nye-promo .bar-note { margin-bottom: 22px; }
+.menu-heading .bar-note { margin-top: 9px; font-size: 16px; }
 .event-highlight:has(+ .dinner-notice) { border-bottom: 0; margin-bottom: 0; }
 .dinner-notice {
   display: grid;
@@ -164,7 +167,8 @@
 .dinner-copy { padding: 28px 30px; }
 .dinner-copy .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: 1.65px; }
 .dinner-copy h3 { font: normal clamp(27px, 2.6vw, 36px)/1.1 Georgia, serif; margin: 10px 0; }
-.dinner-copy p:not(.eyebrow) { color: #e2dacf; font-size: 15px; }
+.dinner-copy p:not(.eyebrow, .bar-note) { color: #e2dacf; font-size: 15px; }
+.dinner-copy .bar-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e7c56a55; }
 .dinner-copy .text-link { margin-top: 8px; color: var(--gold); border-color: #e7c56a80; }
 .dinner-copy .text-link:hover { color: white; }
 .dinner-photos {

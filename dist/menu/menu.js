@@ -5,6 +5,7 @@ const bs = {
   title: 'Novogodišnji švedski sto',
   intro: 'U cijenu ulaznice uključeni su večera, deserti, neograničena bezalkoholna pića, kafa i čaj te muzika uživo uz Sto Posto Live Band.',
   tickets: 'Kupi ulaznice',
+  cashBar: 'Alkoholna pića se posebno plaćaju na šanku.',
   original: 'Originalni jelovnik',
   start: 'Peciva i predjela',
   bread: 'Svježe pečeni hljeb, peciva i krekeri.',
@@ -19,6 +20,8 @@ const bs = {
   sweets: 'Domaće slastice, sitni kolači, torte i sezonski deserti.',
   drinks: 'Bezalkoholna pića',
   beverages: 'Neograničena bezalkoholna pića, svježe pripremljena kafa i čaj.',
+  barTitle: 'Alkoholna pića',
+  barDetails: 'Alkoholna pića možete kupiti zasebno na šanku.',
   details: 'Oakville Legacy · 31. decembra 2026. · 19:00 – 02:00',
   visit: 'Nastupi i ulaznice'
 };
