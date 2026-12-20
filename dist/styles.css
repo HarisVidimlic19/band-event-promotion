@@ -146,3 +146,43 @@
   .site-header .brand small { font-size: 6px; letter-spacing: 3.4px; }
   .site-header .header-actions { gap: 10px; }
 }
+
+/* New Year's Eve — venue menu photos, shown without shrinking the printed text. */
+.nye-promo .hero-description { max-width: 45ch; }
+.nye-promo strong { color: var(--paper); }
+.event-highlight:has(+ .dinner-notice) { border-bottom: 0; margin-bottom: 0; }
+.dinner-notice {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  max-width: 1240px;
+  margin: 0 auto 26px;
+  background: #201615;
+  color: var(--paper);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.dinner-copy { padding: 28px 30px; }
+.dinner-copy .eyebrow { color: var(--gold); font-size: 10px; letter-spacing: 1.65px; }
+.dinner-copy h3 { font: normal clamp(27px, 2.6vw, 36px)/1.1 Georgia, serif; margin: 10px 0; }
+.dinner-copy p:not(.eyebrow) { color: #e2dacf; font-size: 15px; }
+.dinner-copy .text-link { margin-top: 8px; color: var(--gold); border-color: #e7c56a80; }
+.dinner-copy .text-link:hover { color: white; }
+.dinner-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2px;
+  background: #e7c56a55;
+  contain: size;
+}
+/* Each SVG crops a photo from the right side of the original 1536 × 1024 artwork. */
+.dinner-photos svg { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+@media (max-width: 980px) {
+  .dinner-notice { max-width: 850px; grid-template-columns: 1fr; }
+  .dinner-photos { height: clamp(90px, 17vw, 155px); }
+}
+@media (max-width: 760px) {
+  .dinner-copy { padding: 22px 20px; }
+  .dinner-copy .eyebrow { font-size: 9px; letter-spacing: 1.2px; }
+  .dinner-notice { margin-bottom: 20px; }
+}
