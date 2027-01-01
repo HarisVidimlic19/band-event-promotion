@@ -1,74 +1,124 @@
-import { initPage } from './lib/page.js';
 import { SITE_CONFIG } from './data.js';
 import { validateSiteConfig } from './lib/events.js';
+import { initPage } from './lib/page.js';
 
-const translations = {
-  en: {
-    nyeDate:'New Year’s Eve · Dec 31 · Oakville',
-    nyeIntro:'Your ticket includes a buffet dinner, desserts and live music by Sto Posto.<br><strong>Non-alcoholic drinks are included</strong> — unlimited soft drinks, plus coffee and tea.',
-    nyeTickets:'Get tickets', viewMenu:'View buffet menu',
-    nyeIncluded:'INCLUDED WITH EVERY NEW YEAR’S EVE TICKET',
-    dinnerTitle:'Buffet dinner & desserts', dinnerDrinks:'<strong>Non-alcoholic drinks included</strong><br>Unlimited soft drinks, plus coffee and tea.',
-    findTickets:'Find my tickets',eventMonth:'DEC',featuredLabel:'CELEBRATE WITH STO POSTO',featuredTitle:'New Year’s Eve 2027',featuredLocation:'Oakville Legacy · 7 PM – 2 AM',planVisit:'Plan your visit',boxOfficeEyebrow:'STO POSTO LIVE BAND',boxOfficeHeading:'Find your tickets',boxOfficeFallback:'Prefer to book in a separate tab?',venueEyebrow:'YOUR NEW YEAR’S EVE DESTINATION',venueDate:'Thursday, 31 December 2026',getDirections:'Get directions',mapTitle:'Google Maps: Oakville Legacy Banquet & Convention Centre',venueNote:'See the event listing for the schedule and admission details.',bookingStepsLabel:'How ticket booking works',stepOneTitle:'Choose your tickets',stepOneText:'Select the right ticket for each guest. Review booking fees and your total before paying.',stepTwoTitle:'Check your email',stepTwoText:'Your confirmation and tickets arrive at the email address you enter at checkout.',stepThreeTitle:'Have your QR code ready',stepThreeText:'Save your tickets before arriving. Show the QR code on your phone or bring a printed copy.',faqQ5:'What if my plans change?',faqA5:'Read the event’s refund and transfer policy before booking. For help with an existing order, contact the organiser using the details in your confirmation email.',
-    boxOfficeIntro:'Your next night out starts here. Choose a show, find your tickets and make a night of it.',openBoxOffice:'Open ticket shop',openBoxOfficeLabel:'Open ticket shop in a new tab',boxOfficeTitle:'Sto Posto Live Band ticket shop',
-    skip:'Skip to content',homeLabel:'Sto Posto Live Band, home',navLabel:'Main navigation',mobileNavLabel:'Mobile navigation',menuLabel:'Open menu',closeLabel:'Close',photosLabel:'The band',bandLogoAlt:'Sto Posto Live Band, Toronto — cream musician and lettering on red',groupAlt:'Promotional group portrait of the three Sto Posto Live Band musicians',photoDialogLabel:'Band photo',
-    navEvents:'Shows & tickets',navBand:'The band',navContact:'Contact',tickets:'Tickets',heroEyebrow:'BOSNIAN ROOTS. LIVE IN CANADA.',heroTagline:'One hundred percent live.',heroDescription:'The songs you know. The people you love.<br>A little closer to home, wherever we play.',seeEvents:'Shows & tickets',meetBand:'Meet the band',heroCaption:'THREE MUSICIANS. ONE SHARED ENERGY.',introLine:'For the music. For the memories. For our people.',introLink:'See what’s next ↓',
-    eventsEyebrow:'COME FOR THE MUSIC. STAY FOR THE NIGHT.',eventsTitle:'Be there. <em>Sing along.</em>',ticketHelpTitle:'Your night starts here.',ticketHelpDescription:'Choose a show and your tickets. Ticket Tailor handles checkout and emails your tickets.',ticketQuestionsLink:'Ticket questions',
-
-    bandEyebrow:'THE MUSIC BRINGS US TOGETHER',bandTitle:'Our roots.<br><em>Our rhythm.</em>',bandDescription:'We’re Sto Posto Live Band — three musicians with Bosnian roots and a love for playing live in Canada.',bandDescription2:'From the first song to a room singing together, it’s about the moments we share. Bring your friends. Make a night of it.',accordion:'Accordion',vocals:'Vocals',bass:'Bass',accordionAlt:'Accordion player in a dark jacket holding his accordion',vocalsAlt:'Vocalist wearing a patterned black blazer',bassAlt:'Bass player in a black shirt holding his bass guitar',accordionView:'View accordion player portrait',vocalsView:'View vocalist portrait',bassView:'View bass player portrait',
-    faqEyebrow:'BEFORE YOU HEAD OUT',faqTitle:'Good to know.',faqIntro:'A little planning. A great night.',faqQ1:'How does booking work?',faqA1:'Choose a show in the box office above, select your tickets and review the total before paying. Ticket Tailor may open a new tab to complete checkout. Your order still belongs to the same event.',faqQ2:'Which payment methods can I use?',faqA2:'Available cards, digital wallets and other payment methods are shown at Ticket Tailor checkout.',faqQ3:'Where is my ticket and order confirmation?',faqA3:'Ticket Tailor emails your confirmation and tickets to the address you enter at checkout. Check your spam folder if they do not arrive, and use the organiser contact on your confirmation for help.',faqQ4:'Which ticket should I choose for a child?',faqA4:'Check the age range on each ticket type and select the option that matches your child. If a free child ticket is listed, include it in your order too.',
-    contactEyebrow:'LET’S MAKE A NIGHT OF IT',contactTitle:'Your people.<br><em>Our music.</em>',contactDescription:'Planning a celebration or a live music night? We’d love to hear what you have in mind.',contactSoon:'Booking contact details will be published here soon.',shareBand:'Share the band',shareText:'Discover Sto Posto Live Band. Bosnian roots. One hundred percent live.',linkCopied:'Link copied. Share it with your people.',shareFallback:'Copy the address from your browser to share this page.',
-    footerLine:'Bosnian roots. One hundred percent live.',privacy:'Privacy',privacyText:'Your chosen language is stored in your browser. The embedded ticket shop loads content from Ticket Tailor, which may use cookies and process booking information under its own privacy policy. Ticket Tailor and Stripe handle checkout and payments; this website does not store card details. The venue map loads Google Maps, which may receive technical information such as your IP address under Google’s privacy policy. Our hosting provider may process technical information needed to deliver and secure this site.'
-  },
-  bs: {
-    nyeDate:'Doček Nove godine · 31. decembra · Oakville',
-    nyeIntro:'Ulaznica uključuje večeru na bazi švedskog stola, deserte i muziku uživo uz Sto Posto.<br><strong>Neograničena bezalkoholna pića, kafa i čaj također su uključeni.</strong>',
-    nyeTickets:'Kupi ulaznice', viewMenu:'Pogledaj jelovnik',
-    nyeIncluded:'U CIJENI SVAKE ULAZNICE ZA DOČEK',
-    dinnerTitle:'Švedski sto i deserti', dinnerDrinks:'<strong>Neograničena bezalkoholna pića, kafa i čaj uključeni su u cijenu.</strong>',
-    findTickets:'Pronađi moje ulaznice',eventMonth:'DEC',featuredLabel:'PROSLAVITE UZ STO POSTO',featuredTitle:'Doček Nove 2027. godine',featuredLocation:'Oakville Legacy · 19:00 – 02:00',planVisit:'Planirajte dolazak',boxOfficeEyebrow:'STO POSTO LIVE BAND',boxOfficeHeading:'Pronađite ulaznice',boxOfficeFallback:'Želite kupiti ulaznice u novoj kartici?',venueEyebrow:'MJESTO VAŠEG NOVOGODIŠNJEG SLAVLJA',venueDate:'Četvrtak, 31. decembar 2026.',getDirections:'Upute za dolazak',mapTitle:'Google Maps: Oakville Legacy Banquet & Convention Centre',venueNote:'Raspored i detalje o ulasku pogledajte u opisu događaja.',bookingStepsLabel:'Kako kupiti ulaznice',stepOneTitle:'Odaberite ulaznice',stepOneText:'Odaberite odgovarajuću ulaznicu za svakog gosta. Prije plaćanja provjerite naknade i ukupan iznos.',stepTwoTitle:'Provjerite email',stepTwoText:'Potvrda i ulaznice stižu na email adresu koju unesete prilikom kupovine.',stepThreeTitle:'Pripremite QR kod',stepThreeText:'Sačuvajte ulaznice prije dolaska. Pokažite QR kod na telefonu ili ponesite odštampanu ulaznicu.',faqQ5:'Šta ako se moji planovi promijene?',faqA5:'Prije kupovine pročitajte pravila povrata novca i prijenosa ulaznica za događaj. Za pomoć s narudžbom obratite se organizatoru putem kontakta u potvrdi koju ste dobili emailom.',
-    boxOfficeIntro:'Vaš naredni izlazak počinje ovdje. Odaberite nastup, pronađite ulaznice i uživajte u večeri.',openBoxOffice:'Otvori prodavnicu ulaznica',openBoxOfficeLabel:'Otvori prodavnicu ulaznica u novoj kartici',boxOfficeTitle:'Sto Posto Live Band prodavnica ulaznica',
-    skip:'Preskoči na sadržaj',homeLabel:'Sto Posto Live Band, početna',navLabel:'Glavna navigacija',mobileNavLabel:'Mobilna navigacija',menuLabel:'Otvori meni',closeLabel:'Zatvori',photosLabel:'Članovi benda',bandLogoAlt:'Logo benda Sto Posto Live Band, Toronto — muzičar i natpis u krem boji na crvenoj podlozi',groupAlt:'Promotivni grupni portret trojice muzičara benda Sto Posto Live Band',photoDialogLabel:'Fotografija benda',
-    navEvents:'Nastupi i ulaznice',navBand:'O bendu',navContact:'Kontakt',tickets:'Ulaznice',heroEyebrow:'BOSANSKI KORIJENI. UŽIVO U KANADI.',heroTagline:'Sto posto uživo.',heroDescription:'Pjesme koje znate. Ljudi koje volite.<br>Bliže kući, gdje god sviramo.',seeEvents:'Nastupi i ulaznice',meetBand:'Upoznajte bend',heroCaption:'TRI MUZIČARA. JEDNA ZAJEDNIČKA ENERGIJA.',introLine:'Za muziku. Za uspomene. Za našu raju.',introLink:'Pogledajte šta slijedi ↓',
-    eventsEyebrow:'DOĐITE ZBOG MUZIKE. OSTANITE ZBOG RAJE.',eventsTitle:'Budite tu. <em>Zapjevajte s nama.</em>',ticketHelpTitle:'Vaša noć počinje ovdje.',ticketHelpDescription:'Odaberite nastup i ulaznice. Ticket Tailor obrađuje kupovinu i šalje ulaznice emailom.',ticketQuestionsLink:'Pitanja o ulaznicama',
-
-    bandEyebrow:'MUZIKA NAS SPAJA',bandTitle:'Naši korijeni.<br><em>Naš ritam.</em>',bandDescription:'Mi smo Sto Posto Live Band — tri muzičara s bosanskim korijenima i ljubavlju prema živoj muzici u Kanadi.',bandDescription2:'Od prve pjesme do sale koja pjeva zajedno — najvažniji su trenuci koje dijelimo. Povedite svoju raju. Uživajmo zajedno.',accordion:'Harmonika',vocals:'Vokal',bass:'Bas gitara',accordionAlt:'Harmonikaš u tamnom sakou sa svojom harmonikom',vocalsAlt:'Pjevač u crnom sakou s uzorkom',bassAlt:'Bas gitarista u crnoj košulji sa svojom bas gitarom',accordionView:'Pogledajte fotografiju harmonikaša',vocalsView:'Pogledajte fotografiju pjevača',bassView:'Pogledajte fotografiju bas gitariste',
-    faqEyebrow:'PRIJE NEGO KRENETE',faqTitle:'Dobro je znati.',faqIntro:'Malo planiranja. Odličan provod.',faqQ1:'Kako funkcioniše kupovina?',faqA1:'Odaberite nastup i ulaznice iznad, pa provjerite ukupan iznos prije plaćanja. Ticket Tailor može otvoriti novu karticu za završetak kupovine. Vaša narudžba i dalje pripada istom događaju.',faqQ2:'Koje načine plaćanja mogu koristiti?',faqA2:'Dostupne kartice, digitalni novčanici i drugi načini plaćanja prikazani su pri kupovini putem Ticket Tailora.',faqQ3:'Gdje su moja ulaznica i potvrda narudžbe?',faqA3:'Ticket Tailor šalje potvrdu i ulaznice na email adresu koju unesete pri kupovini. Ako ne stignu, provjerite neželjenu poštu. Za pomoć koristite kontakt organizatora na potvrdi.',faqQ4:'Koju ulaznicu trebam odabrati za dijete?',faqA4:'Provjerite dobni raspon svake vrste ulaznice i odaberite onu koja odgovara vašem djetetu. Ako je ponuđena besplatna dječija ulaznica, dodajte i nju u narudžbu.',
-    contactEyebrow:'NAPRAVIMO NOĆ ZA PAMĆENJE',contactTitle:'Vaša raja.<br><em>Naša muzika.</em>',contactDescription:'Planirate slavlje ili veče uz živu muziku? Radujemo se vašim idejama.',contactSoon:'Informacije za rezervacije nastupa uskoro objavljujemo ovdje.',shareBand:'Podijelite bend',shareText:'Upoznajte Sto Posto Live Band. Bosanski korijeni. Sto posto uživo.',linkCopied:'Link je kopiran. Podijelite ga s rajom.',shareFallback:'Kopirajte adresu iz svog preglednika i podijelite je.',
-    footerLine:'Bosanski korijeni. Sto posto uživo.',privacy:'Privatnost',privacyText:'Vaš izbor jezika pohranjuje se u pregledniku. Ugrađena prodavnica ulaznica učitava sadržaj Ticket Tailora, koji može koristiti kolačiće i obrađivati podatke o rezervacijama prema vlastitim pravilima privatnosti. Ticket Tailor i Stripe obrađuju kupovinu i plaćanja; ova stranica ne pohranjuje podatke kartice. Karta lokacije učitava Google Maps, koji može primati tehničke podatke poput vaše IP adrese prema Googleovim pravilima privatnosti. Hosting pružatelj može obrađivati tehničke podatke potrebne za isporuku i sigurnost stranice.'
-  }
+const bs = {
+  skip: 'Preskoči na sadržaj',
+  home: 'Sto Posto Live Band, početna stranica',
+  nav: 'Glavni meni',
+  band: 'O bendu',
+  contact: 'Angažman',
+  shows: 'Nastupi',
+  groupAlt: 'Promotivni portret trojice muzičara grupe Sto Posto Live Band',
+  location: 'Toronto, Kanada',
+  intro: 'Bosanska muzika uživo za vaše proslave u Torontu i šire.',
+  book: 'Rezervišite bend',
+  next: 'Naredni nastupi',
+  date: '31. decembra 2026.',
+  thanks: 'Hvala vam što ste s nama uz pjesmu i ples dočekali 2027. godinu. Sva trojica vam želimo puno zdravlja i godinu punu muzike.',
+  trio: 'Upoznajte nas',
+  story: 'Nas trojicu vežu bosanski korijeni, a danas nam je dom u Torontu. Najdraže nam je kad cijela sala s nama zapjeva refren.',
+  accordion: 'Harmonika',
+  accordionOpen: 'Otvori portret harmonikaša',
+  accordionAlt: 'Harmonikaš s crnom harmonikom',
+  vocals: 'Vokal',
+  vocalsOpen: 'Otvori portret pjevača',
+  vocalsAlt: 'Pjevač u crnom sakou s uzorkom',
+  bass: 'Bas gitara',
+  bassOpen: 'Otvori portret basiste',
+  bassAlt: 'Basista s bas gitarom',
+  follow: 'Javne nastupe najavljujemo na Facebooku. Ulaznice ćete naći ovdje čim potvrdimo termine.',
+  facebook: 'Pratite nas na Facebooku',
+  listings: 'Termini i ulaznice',
+  shop: 'Otvorite Ticket Tailor',
+  help: 'Pomoć oko narudžbe',
+  enquiry: 'Javite nam datum, grad ili naziv sale i šta slavite. Odgovorit ćemo vam da li smo slobodni.',
+  message: 'Javite nam se na Facebooku',
+  share: 'Podijelite stranicu',
+  privacy: 'Privatnost',
+  privacyCopy: 'Ova stranica pamti izbor jezika u vašem pregledniku. Otvaranjem termina učitava se Ticket Tailor, koji obrađuje kupovinu i podatke o ulaznicama. Facebook obrađuje poruke poslane putem njihove stranice. Naša stranica ne prikuplja podatke o plaćanju.',
+  portrait: 'Portret člana benda',
+  close: 'Zatvori',
+  top: 'Na vrh stranice'
 };
+
 const $ = selector => document.querySelector(selector);
-const textElement = (tag, text, className) => {const element=document.createElement(tag);element.textContent=text;if(className)element.className=className;return element;};
-let locale;
-let currentPhoto=null;
-const configCheck=validateSiteConfig(SITE_CONFIG);
-if(!configCheck.valid)console.error('Invalid site configuration:',configCheck.errors);
-const t=key=>translations[locale][key]||translations.en[key]||key;
-function renderContacts(){
-  const channels=$('#contact-channels');channels.replaceChildren();const items=[];
-  if(configCheck.valid){if(SITE_CONFIG.email)items.push([SITE_CONFIG.email,'mailto:'+SITE_CONFIG.email]);if(SITE_CONFIG.phone)items.push([SITE_CONFIG.phone,'tel:'+SITE_CONFIG.phone.replace(/[^+\d]/g,'')]);if(SITE_CONFIG.facebookUrl)items.push(['Facebook ↗',SITE_CONFIG.facebookUrl]);if(SITE_CONFIG.instagramUrl)items.push(['Instagram ↗',SITE_CONFIG.instagramUrl]);}
-  for(const [label,href] of items){const link=textElement('a',label,'contact-channel');link.href=href;link.rel='noopener noreferrer';channels.append(link);}$('#contact-availability').hidden=items.length>0;
+const config = validateSiteConfig(SITE_CONFIG);
+if (config.valid) {
+  if (SITE_CONFIG.facebookUrl) {
+    document.querySelectorAll('[data-facebook]').forEach(link => link.href = SITE_CONFIG.facebookUrl);
+  }
+  const { email, phone, instagramUrl } = SITE_CONFIG;
+  const channels = [
+    [email, 'mailto:' + email],
+    [phone, 'tel:' + phone?.replace(/[^+\d]/g, '')],
+    ['Instagram', instagramUrl]
+  ];
+  for (const [label, href] of channels) {
+    if (!label || !href) continue;
+    const link = document.createElement('a');
+    link.className = 'text-link';
+    link.href = href;
+    link.textContent = label;
+    $('#more-contacts').append(link);
+  }
 }
-function applyLanguage(next){
-  locale=next;
-  document.querySelectorAll('[data-i18n]').forEach(element=>element.innerHTML=t(element.dataset.i18n));
-  document.querySelectorAll('[data-label]').forEach(element=>element.setAttribute('aria-label',t(element.dataset.label)));
-  document.querySelectorAll('[data-title]').forEach(element=>element.title=t(element.dataset.title));
-  document.querySelectorAll('[data-alt]').forEach(element=>element.alt=t(element.dataset.alt));
-  document.title=SITE_CONFIG.bandName+' — '+t('heroTagline');$('meta[name="description"]').content=SITE_CONFIG.bandName+'. '+t('heroTagline');
-  renderContacts();if(currentPhoto)$('#full-photo').alt=t(currentPhoto+'Alt');$('#share-status').textContent='';
+
+// Keep the provider snippet inert until someone asks for listings. Importing
+// the template runs the original script in the visible widget container once.
+const office = $('#ticket-box-office');
+function loadListings() {
+  const template = $('#box-office-template');
+  if (office.open && template) template.replaceWith(document.importNode(template.content, true));
 }
-function closeMenu(){$('.menu-toggle').setAttribute('aria-expanded','false');$('#mobile-nav').hidden=true;}
-$('.menu-toggle').addEventListener('click',()=>{const open=$('.menu-toggle').getAttribute('aria-expanded')!=='true';$('.menu-toggle').setAttribute('aria-expanded',String(open));$('#mobile-nav').hidden=!open;});
-$('#mobile-nav').querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
-document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
-matchMedia('(min-width:761px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
-document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>document.getElementById(button.dataset.close).close()));
-document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}));
-const photos={accordion:'./assets/band/accordion-portrait.webp',vocals:'./assets/band/vocals-portrait.webp',bass:'./assets/band/bass-portrait.webp'};
-document.querySelectorAll('[data-photo]').forEach(button=>button.addEventListener('click',()=>{currentPhoto=button.dataset.photo;$('#full-photo').src=photos[currentPhoto];$('#full-photo').alt=t(currentPhoto+'Alt');$('#photo-dialog').showModal();}));
-$('#privacy-button').addEventListener('click',()=>$('#privacy-dialog').showModal());
-$('#share-button').addEventListener('click',async()=>{const url=location.origin+location.pathname;try{if(navigator.share){await navigator.share({title:SITE_CONFIG.bandName,text:t('shareText'),url});return;}await navigator.clipboard.writeText(url);$('#share-status').textContent=t('linkCopied');}catch(error){if(error.name!=='AbortError')$('#share-status').textContent=t('shareFallback');}});
-$('#year').textContent=new Date().getFullYear();
-initPage(applyLanguage);
+function openDirectLink() {
+  if (location.hash !== '#ticket-box-office') return;
+  office.open = true;
+  loadListings();
+}
+office.addEventListener('toggle', loadListings);
+window.addEventListener('hashchange', openDirectLink);
+openDirectLink();
+
+const photo = $('#full-photo');
+let source;
+document.querySelectorAll('[data-photo]').forEach(button => {
+  button.addEventListener('click', () => {
+    source = button.querySelector('img');
+    photo.alt = source.alt;
+    photo.src = source.src;
+    $('#photo-dialog').showModal();
+  });
+});
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const { left, right, top, bottom } = dialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+  });
+});
+$('#privacy-button').hidden = false;
+$('#privacy-button').addEventListener('click', () => $('#privacy-dialog').showModal());
+
+const share = $('#share-button');
+const status = $('#share-status');
+share.hidden = !(navigator.share || navigator.clipboard);
+share.addEventListener('click', async () => {
+  const url = location.origin + location.pathname;
+  const bosnian = document.documentElement.lang === 'bs';
+  try {
+    if (navigator.share) return await navigator.share({ title: SITE_CONFIG.bandName, url });
+    await navigator.clipboard.writeText(url);
+    status.textContent = bosnian ? 'Link je kopiran.' : 'Link copied.';
+  } catch (error) {
+    if (error.name !== 'AbortError') status.textContent = url;
+  }
+});
+$('#year').textContent = new Date().getFullYear();
+const englishTitle = document.title;
+initPage(bs, locale => {
+  document.title = locale === 'bs' ? 'Sto Posto Live Band | Bosanska muzika u Torontu' : englishTitle;
+  if (source) photo.alt = source.alt;
+  status.textContent = '';
+});

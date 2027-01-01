@@ -1,6 +1,6 @@
 # Sto Posto Live Band
 
-An English-first, Bosnian/English band website with band portraits, an AI-assisted group composite, a charcoal and warm-gold palette, responsive navigation and an embedded Ticket Tailor box office for current and future events. Static HTML, CSS and JavaScript; no runtime dependencies or monthly software subscription required by this frontend.
+An English-first, Bosnian/English band website with band portraits, an AI-assisted group composite, a charcoal and warm-gold palette, a booking enquiry section and an on-demand Ticket Tailor box office for current and future events. Static HTML, CSS and JavaScript; no runtime dependencies or monthly software subscription required by this frontend.
 
 ## View and edit
 
@@ -11,14 +11,14 @@ An English-first, Bosnian/English band website with band portraits, an AI-assist
 - Translations, photo dialogs and interactions: `dist/app.js`.
 - Layout: `dist/styles.css`.
 - Band imagery: `dist/assets/band/`; individual portraits and responsive group imagery are used on the page, with the earlier supplied photos retained.
-- Official logo: `dist/assets/branding/`; the full red-and-cream vector logo appears beside the band introduction. A silhouette-only emblem is used in navigation, the ticket panel, footer and browser tab so tiny lettering is not squeezed into an icon. These are derivatives of the user's supplied logo, traced into paths without generative AI.
+- The original red-and-cream logo is featured beside bookings. The emblem is used in the masthead, on the Oakville record label and as the favicon. Both vectors are in `dist/assets/branding/`.
 - Research and photo provenance: [docs/RESEARCH.md](docs/RESEARCH.md).
 - Current box-office integration and future events: [docs/BOX-OFFICE.md](docs/BOX-OFFICE.md).
 - Earlier ticketing architecture notes: [docs/TICKETING.md](docs/TICKETING.md).
 - Organizer setup: [docs/TICKET-TAILOR-SETUP.md](docs/TICKET-TAILOR-SETUP.md).
 - Remaining event details: [docs/EVENT-WORKSHEET.md](docs/EVENT-WORKSHEET.md).
 
-The current gallery uses web-optimized versions of the three individual portraits supplied in `Pics_for_website.zip`. Their original editing history has not been independently verified. The hero is a new AI-assisted promotional group composite made from those portraits; it is not a photograph of an actual group performance. The layout preserves the complete group composition and instruments instead of cropping faces to fit the hero. Individual portraits open at full size, and their earlier photographic versions remain in `dist/assets/band/`. Member names have not been inferred. The Illustrator banner is deferred; `social-card.svg` / `social-card.png` remain the earlier interim sharing graphic.
+The current gallery uses web-optimized versions of the three individual portraits supplied in `Pics_for_website.zip`. Their original editing history has not been independently verified. The hero is a new AI-assisted promotional group composite made from those portraits; it is not a photograph of an actual group performance. The layout preserves the complete group composition and instruments instead of cropping faces to fit the hero. Individual portraits open at full size, and their earlier photographic versions remain in `dist/assets/band/`. Member names have not been inferred. Sharing metadata uses the same group portrait.
 
 ## Current state
 
@@ -26,11 +26,9 @@ English loads by default. A visitor can explicitly choose Bosnian and retain tha
 
 The band's Facebook link is the exact URL supplied by the user: https://www.facebook.com/share/1G5UrS1Wd6/ . Its page contents and canonical destination could not be independently retrieved. The previously proposed Facebook page and November 20 event were rejected by the user and are excluded. Attribution of the three same-name archive listings has also been withdrawn; `events` is empty until the band confirms its own events. The correction and source trail are recorded in [docs/RESEARCH.md](docs/RESEARCH.md).
 
-The organiser-supplied Ticket Tailor box-office widget now appears under **Shows & tickets**. Publishing visible events in the same box office updates the listing without editing this website. A permanent **Open ticket shop** link stays available if the widget is blocked. Ticket Tailor handles prices, availability, checkout, confirmation and admission tickets; no payment backend or Stripe keys are needed here.
+Visitors can meet the band, open the individual portraits and contact the band on Facebook about a date. Additional contact methods remain optional in `dist/data.js`. The Oakville New Year’s Eve show is a dated thank-you. Old links to `/menu/` land on a bilingual event-ended page.
 
-English remains the default, with Bosnian surrounding content available. Switching languages does not rebuild the widget or interrupt its checkout. The old locally maintained event UI is retired; its data-validation helpers remain for compatibility.
-
-The previous enquiry-download form has been removed. Contact information renders once confirmed public contacts are configured. No message is claimed to have been sent, and this site collects no payment details.
+**Upcoming shows** uses the original Ticket Tailor all-events widget. Open **Show dates & tickets** or follow a printed `#ticket-box-office` link to load the widget. Language changes preserve the checkout. The direct **Open Ticket Tailor** link works even if scripts are blocked. There is also a separate link for existing orders. Providers handle messages and checkout, so there are no form submissions or payment keys on this website.
 
 ## Local preview and checks
 
@@ -62,5 +60,5 @@ Never commit credentials, attendee lists, ticket secrets, bank records or order 
 
 ## Fonts
 
-The locally hosted Nimbus Sans Narrow Bold and Nimbus Sans Regular fonts are unmodified URW Base35 files. Their copyright/license notice is in `dist/assets/FONT-LICENSE.txt`; upstream: https://github.com/ArtifexSoftware/urw-base35-fonts . Fonts are hosted locally. The ticket widget loads third-party Ticket Tailor content and is covered by the updated privacy notice.
+The locally hosted Nimbus Sans Narrow Bold and Nimbus Sans Regular fonts are unmodified URW Base35 files. Their copyright/license notice is in `dist/assets/FONT-LICENSE.txt`; upstream: https://github.com/ArtifexSoftware/urw-base35-fonts . Fonts are hosted locally. The ticket widget loads third-party Ticket Tailor content only when requested.
 
